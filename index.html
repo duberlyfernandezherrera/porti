@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Para Ti, Persona Especial 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #ffc0cb, #ff69b4, #ff1493);
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      text-align: center;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5em;
+      color: white;
+      text-shadow: 0 0 15px #fff;
+      animation: latido 2s infinite;
+      margin-top: 10px;
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .texto {
+      font-size: 1.1em;
+      width: 90%;
+      margin: 20px auto;
+      border-right: 2px solid #fff;
+      white-space: pre-wrap;
+      overflow: hidden;
+      min-height: 150px;
+      line-height: 1.6em;
+      animation: parpadeo 1s infinite;
+    }
+
+    @keyframes parpadeo {
+      0%, 50% { border-color: #fff; }
+      51%, 100% { border-color: transparent; }
+    }
+
+    .galeria {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .galeria img {
+      width: 130px;
+      height: 130px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 0 15px rgba(255,255,255,0.7);
+      transition: transform 0.5s;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.1);
+    }
+
+    .boton-musica {
+      margin-top: 25px;
+      background-color: #ff1493;
+      border: none;
+      color: white;
+      padding: 10px 25px;
+      font-size: 1em;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #fff;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+
+    .boton-musica:hover {
+      background-color: #ff69b4;
+      transform: scale(1.08);
+    }
+
+    .corazon {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 20px;
+      animation: flotar 6s linear infinite;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    audio {
+      display: none;
+    }
+
+    /* 🌸 Adaptación para pantallas pequeñas */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2em;
+      }
+      .texto {
+        font-size: 1em;
+      }
+      .galeria img {
+        width: 110px;
+        height: 110px;
+      }
+      .boton-musica {
+        font-size: 0.9em;
+        padding: 8px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="corazones"></div>
+  <div class="container">
+    <h1>💌 Para Ti, Persona Especial 💌</h1>
+    <div class="texto" id="mensaje"></div>
+
+    <div class="galeria">
+      <img src="A.jpg" alt="Foto 1">
+      <img src="Enf.jpg" alt="Foto 2">
+      <img src="A.jpg" alt="Foto 3">
+    </div>
+
+    <button class="boton-musica" onclick="reproducirMusica()">🎵 Reproducir música</button>
+    <audio id="musica">
+      <source src="Rio Roma.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const mensajes = [
+      "Hola... 💖 Sé que últimamente las cosas no han sido fáciles,",
+      "pero quiero que recuerdes lo fuerte y valiosa que eres. 🌸",
+      "Eres una persona increíble, capaz de superar cualquier obstáculo. 💫",
+      "No estás sola, yo estoy aquí para ti. 💕",
+      "Siempre creeré en ti, incluso cuando tú dudes. 🌈",
+      "El mundo es más bonito desde que tú existes. 🌹",
+      "Sonríe, porque tu sonrisa ilumina todo. ✨",
+      "Gracias por ser tú, una persona única y especial. 💖"
+    ];
+
+    let i = 0, j = 0, textoActual = "", velocidad = 70;
+
+    function escribirMensaje() {
+      if (i < mensajes.length) {
+        if (j < mensajes[i].length) {
+          textoActual += mensajes[i].charAt(j);
+          document.getElementById("mensaje").innerHTML = textoActual;
+          j++;
+          setTimeout(escribirMensaje, velocidad);
+        } else {
+          textoActual += "\n\n";
+          j = 0;
+          i++;
+          setTimeout(escribirMensaje, 900);
+        }
+      }
+    }
+
+    function reproducirMusica() {
+      const musica = document.getElementById("musica");
+      musica.play();
+    }
+
+    function crearCorazones() {
+      const contenedor = document.getElementById("corazones");
+      setInterval(() => {
+        const corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "💖";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.fontSize = Math.random() * 20 + 10 + "px";
+        corazon.style.animationDuration = (Math.random() * 4 + 3) + "s";
+        contenedor.appendChild(corazon);
+        setTimeout(() => corazon.remove(), 6000);
+      }, 400);
+    }
+
+    window.onload = () => {
+      crearCorazones();
+      escribirMensaje();
+    };
+  </script>
+</body>
+</html>
